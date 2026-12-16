@@ -37,8 +37,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node_version: "20"
-          cache: "npm"
-          cahce-dependency-path: "${{matrix.component}}/package-lock.json"
+          #cache: "npm"
+          #cahce-dependency-path: "${{matrix.component}}/package-lock.json"
       
       - name: Install dependencies
         working-directory: ${{matrix.component}}
