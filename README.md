@@ -263,6 +263,7 @@ pm2 save
    sudo ufw enable
    ```
 
+
 ## 🐛 Troubleshooting
 
 ### Backend won't start
@@ -277,6 +278,7 @@ sudo systemctl status postgresql
 sudo -u postgres psql -d jerney_db -c "SELECT 1;"
 ```
 
+
 ### Frontend shows blank page
 ```bash
 # Ensure build completed successfully
@@ -286,6 +288,7 @@ ls -la /var/www/jerney/frontend/dist/
 sudo nginx -t
 sudo tail -20 /var/log/nginx/error.log
 ```
+
 
 ### Can't connect to the site
 ```bash
@@ -306,7 +309,6 @@ sudo systemctl status postgresql
 # Verify user can connect
 psql -U jerney_user -d jerney_db -h localhost -c "SELECT 1;"
 ```
-
 ---
 
 ## 📡 API Endpoints
@@ -325,4 +327,4 @@ psql -U jerney_user -d jerney_db -h localhost -c "SELECT 1;"
 
 ---
 
-Built with 💜 by the Jerney team. No cap, this blog platform hits different. 🛤️
+Built with 💜 by the Jerney team. No cap, this blog platform hits different. 
