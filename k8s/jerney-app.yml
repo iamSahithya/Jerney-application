@@ -200,7 +200,7 @@ spec:
               echo "DB is ready!"
       containers:
         - name: backend
-          image: sahithyapm/jerney-backend:latest
+          image: ghcr.io/iamSahithya/Jerney-application/jerney-backend:72a1b24
           ports:
             - containerPort: 5000
               protocol: TCP
@@ -307,7 +307,7 @@ spec:
           emptyDir: {}
       containers:
         - name: frontend
-          image: sahithyapm/jerney-frontend:latest   # Fix 3: pin away from :latest
+          image: ghcr.io/iamSahithya/Jerney-application/jerney-frontend:72a1b24
           ports:
             - containerPort: 80
               protocol: TCP
