@@ -4,6 +4,11 @@ data "aws_availability_zones" "available" {
     name   = "opt-in-status"
     values = ["opt-in-not-required"]
   }
+
+  filter {
+    name   = "zone-id"
+    values = ["eun1-az1", "eun1-az2", "eun1-az3"]
+  }
 }
 
 locals {
@@ -12,8 +17,8 @@ locals {
 
 
 module "vpc" {
-  source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 5.0"
+  source  = source = "git::https://github.com/terraform-aws-modules/terraform-aws-vpc.git?ref=26c38a66f12e7c6c93b6a2ba127ad68981a48671"
+ 
 
   name = "${var.cluster_name}-vpc"
   cidr = var.vpc_cidr
@@ -37,8 +42,8 @@ module "vpc" {
 
 
 module "eks" {
-  source  = "terraform-aws-modules/eks/aws"
-  version = "~> 20.31"
+  source  = "git::https://github.com/terraform-aws-modules/terraform-aws-eks.git?ref=c63a57908d7b4d51895d3f8502d60daae758b761"  
+  
 
   cluster_name    = var.cluster_name
   cluster_version = var.cluster_version
